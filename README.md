@@ -1,6 +1,6 @@
 # Zuzeee — Daily Path Puzzle for Reddit
 
-Copyright (c) 2026 z99wE (Souvik Chakraborty). All rights reserved.
+Copyright (c) 2026 z99wE. All rights reserved.
 
 A daily path-tracing puzzle, built on [Reddit's Devvit platform](https://developers.reddit.com) for the Reddit Daily Game Hackathon. Font licenses: see `LICENSES.txt`.
 

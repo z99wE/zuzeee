@@ -1,7 +1,7 @@
 Zuzeee
 =====
 
-Copyright (c) 2026 z99wE (Souvik Chakraborty). All rights reserved.
+Copyright (c) 2026 z99wE. All rights reserved.
 
 This product is proprietary. No part of the game code, artwork, audio,
 or name may be copied, modified, or distributed without written
