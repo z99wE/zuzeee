@@ -1,6 +1,6 @@
 # Zuzeee — Daily Path Puzzle for Reddit
 
-[![Sponsor](https://github.com/sponsors/z99wE/button.svg)](https://github.com/sponsors/z99wE)
+[![Sponsor](https://img.shields.io/github/sponsors/z99wE?style=social)](https://github.com/sponsors/z99wE)
 
 Copyright (c) 2026 z99wE. All rights reserved.
 
