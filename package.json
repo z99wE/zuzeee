@@ -1,22 +1,22 @@
 {
-  "name": "zuzeee-daily",
-  "version": "0.0.1",
+  "name": "zuzeee-puzzle",
+  "version": "0.0.0",
   "private": true,
   "author": "z99wE",
-  "license": "UNLICENSED",
+  "license": "BSD-3-Clause",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@devvit/web": "^0.15.6",
+    "@devvit/web": "0.15.6",
     "express": "^4.21.2"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.10.2",
-    "devvit": "^0.15.6",
+    "devvit": "0.15.6",
     "typescript": "^5.7.2",
     "vite": "^6.0.7"
   }

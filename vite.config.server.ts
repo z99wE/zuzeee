@@ -13,7 +13,7 @@ export default defineConfig({
     target: 'node22',
     sourcemap: true,
     rollupOptions: {
-      external: [...builtinModules, 'express', '@devvit/web'],
+      external: [...builtinModules],
       output: {
         format: 'cjs',
         entryFileNames: 'index.cjs',

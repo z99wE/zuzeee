@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "zuzeee-daily",
+  "name": "zuzeee-puzzle",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -32,7 +32,9 @@
         "label": "New Zuzeee Puzzle",
         "description": "Post a new Zuzeee path puzzle",
         "forUserType": "moderator",
-        "location": ["subreddit"],
+        "location": [
+          "subreddit"
+        ],
         "endpoint": "/internal/menu/new-puzzle"
       }
     ]
@@ -57,5 +59,8 @@
   },
   "marketingAssets": {
     "icon": "assets/icon.png"
+  },
+  "dev": {
+    "subreddit": "zuzeee_puzzle_dev"
   }
 }
