@@ -4,6 +4,8 @@ Copyright (c) 2026 z99wE. All rights reserved.
 
 ![Three days of Zuzeee](docs/demo-days.gif)
 
+**Play it:** [r/zuzeee_daily](https://www.reddit.com/r/zuzeee_daily/) — [today's puzzle post](https://www.reddit.com/r/zuzeee_daily/comments/1yeyjom/zuzeee_daily_cozy_evening_dec_7_2026/) · **App:** [zuzeee-puzzle on developers.reddit.com](https://developers.reddit.com/apps/zuzeee-puzzle)
+
 A daily path-tracing puzzle, built on [Reddit's Devvit platform](https://developers.reddit.com) for the Reddit Daily Game Hackathon. Font licenses: see `LICENSES.txt`.
 
 ## Architecture
