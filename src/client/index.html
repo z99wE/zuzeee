@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Zuzeee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <h1 class="game-title">Zuzeee</h1>
+        <div id="theme-badge" class="theme-badge" title="Current daily theme">
+          <span id="theme-badge-dot" class="theme-dot"></span>
+          <span id="theme-badge-name">Morning Brew</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="segmented" role="group" aria-label="Game mode">
+          <button id="btn-mode-daily" class="seg-btn active" type="button">Daily</button>
+          <button id="btn-mode-endless" class="seg-btn" type="button">Endless</button>
+        </div>
+
+        <div id="size-selector" class="size-selector hidden" role="group" aria-label="Grid size">
+          <button class="size-btn" data-size="5" type="button" title="5x5 Quick">5×5 <span class="size-label">Quick</span></button>
+          <button class="size-btn active" data-size="6" type="button" title="6x6 Classic">6×6 <span class="size-label">Classic</span></button>
+          <button class="size-btn" data-size="7" type="button" title="7x7 Master">7×7 <span class="size-label">Master</span></button>
+        </div>
+
+        <div class="icon-actions">
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound On/Off"></button>
+          <button id="btn-rules" class="icon-btn" type="button" aria-label="How to play" title="Rules">?</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="theme-strip" class="theme-strip" aria-live="polite">
+      <span id="theme-strip-icon" class="theme-strip-icon" aria-hidden="true"></span>
+      <span id="theme-strip-label" class="theme-strip-label">Daily • Morning Brew</span>
+      <span class="theme-strip-sep" aria-hidden="true">·</span>
+      <span id="theme-strip-tagline" class="theme-strip-tagline">Fresh coffee &amp; warm toast</span>
+    </div>
+
+    <div class="sub-bar">
+      <div class="stat-pill" title="Elapsed time">
+        <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1" />
+          <path d="M12 9v4l2.8 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        </svg>
+        <span id="stat-timer" class="tabular">0:00</span>
+      </div>
+
+      <div class="stat-pill" title="Moves made">
+        <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span id="stat-moves" class="tabular">0 moves</span>
+      </div>
+
+      <div class="stat-pill" title="Daily streak">
+        <svg class="stat-icon flame-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.5 2.8c.4 3.4-2 5.2-2.6 7.4-.3 1.2.4 2.4 1.6 2.5 1.3.1 2.2-1 2.1-2.5 2.4 1.5 3.9 4.1 3.9 6.7a5.5 5.5 0 1 1-11 0c0-3.4 2.3-6.1 4-8.8.8-1.3 1.5-3 2-5.3z" fill="#E68A5C" stroke="#1F2421" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+        <span id="stat-streak" class="tabular">0</span>
+      </div>
+
+      <div class="stat-pill" title="Tiles connected">
+        <span class="progress-dot" id="progress-dot"></span>
+        <span id="stat-progress" class="tabular">1 / 36</span>
+      </div>
+    </div>
+
+    <main id="board-stage" class="board-stage">
+      <div id="board-frame" class="board-frame">
+        <div id="board-grid" class="board-grid" role="application" aria-label="Zuzeee puzzle grid"></div>
+        <svg id="path-svg" class="path-svg" aria-hidden="true"></svg>
+        <svg id="walls-svg" class="walls-svg" aria-hidden="true"></svg>
+        <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Title Welcome Card -->
+      <div id="title-overlay" class="modal-backdrop">
+        <div class="modal-card title-card" role="dialog" aria-modal="true" aria-labelledby="title-heading">
+          <div class="modal-theme-bar" aria-hidden="true"></div>
+          <div id="title-art" class="title-art"></div>
+          <div class="title-meta" id="title-date-badge">Daily Zuzeee</div>
+          <h2 id="title-heading" class="modal-heading">Morning Brew</h2>
+          <p id="title-theme-tagline" class="theme-tagline">Trace a warm morning routine from the first pour to the last sip.</p>
+          <p class="modal-subtitle">Draw one continuous line visiting every tile in numbered order.</p>
+          <button id="btn-start" class="primary-btn" type="button" data-start-cta="true">Play Today's Zuzeee</button>
+          <button id="btn-title-rules" class="link-btn" type="button">How to play</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast-banner" class="toast-banner" aria-live="polite"></div>
+
+    <footer class="bottom-bar">
+      <button id="btn-undo" class="action-btn" type="button">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span>Undo</span>
+      </button>
+
+      <button id="btn-hint" class="action-btn" type="button">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.5 2.4h4.6c.2-1 .8-1.8 1.5-2.4A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Hint</span>
+      </button>
+
+      <button id="btn-restart" class="action-btn" type="button">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Restart</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-overlay" class="modal-backdrop hidden">
+    <div class="modal-card victory-card" role="dialog" aria-modal="true" aria-labelledby="victory-heading">
+      <div class="modal-theme-bar" aria-hidden="true"></div>
+      <div id="victory-art" class="victory-art"></div>
+      <div id="victory-mode-tag" class="title-meta">Daily Complete</div>
+      <h2 id="victory-heading" class="modal-heading">Morning Brew</h2>
+      <p id="victory-tagline" class="theme-tagline">Freshly brewed — every morning ritual connected.</p>
+      <div class="victory-stats">
+        <div class="v-stat">
+          <span class="v-stat-val tabular" id="v-time">0:00</span>
+          <span class="v-stat-label">Time</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-val tabular" id="v-moves">0</span>
+          <span class="v-stat-label">Moves</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-val tabular" id="v-streak">1</span>
+          <span class="v-stat-label">Streak</span>
+        </div>
+      </div>
+
+      <div class="emoji-result-card">
+        <div id="emoji-card-header" class="emoji-card-header">☕ Zuzeee • Daily • Morning Brew</div>
+        <div id="emoji-card-sub" class="emoji-card-sub">Fresh coffee &amp; warm toast</div>
+        <pre id="emoji-preview" class="emoji-preview" aria-label="Spoiler-free result grid"></pre>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-share" class="primary-btn" type="button">Share Result</button>
+        <button id="btn-next-puzzle" class="secondary-btn" type="button">Play Endless</button>
+      </div>
+      <div class="victory-links">
+        <button id="btn-copy" class="link-btn" type="button">Copy result</button>
+        <span class="victory-links-sep" aria-hidden="true">·</span>
+        <button id="btn-discuss" class="link-btn" type="button">Discuss on Reddit</button>
+      </div>
+      <button id="btn-close-victory" class="link-btn" type="button">View board</button>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-overlay" class="modal-backdrop hidden">
+    <div class="modal-card rules-card" role="dialog" aria-modal="true" aria-labelledby="rules-heading">
+      <h2 id="rules-heading" class="modal-heading">How to play</h2>
+      <ul class="rules-list">
+        <li>
+          <span class="rule-num">1</span>
+          <div><strong>Cover every tile</strong> with one continuous line moving up, down, left, or right (no diagonals).</div>
+        </li>
+        <li>
+          <span class="rule-num">2</span>
+          <div><strong>Follow the numbers</strong> starting at 1, passing each object in exact ascending order, and ending on the final number.</div>
+        </li>
+        <li>
+          <span class="rule-num">3</span>
+          <div><strong>Respect wall barriers</strong> marked by thick dark ink lines—your path cannot cross them.</div>
+        </li>
+      </ul>
+      <p class="rules-tip">Tip: Drag back over your path to undo, tap any earlier tile to trim back to it, or use the Arrow keys.</p>
+      <button id="btn-close-rules" class="primary-btn" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
