@@ -4,9 +4,9 @@ Copyright (c) 2026 z99wE. All rights reserved.
 
 ![Three days of Zuzeee](docs/demo-days.gif)
 
-**Play it:** [r/zuzeee_daily](https://www.reddit.com/r/zuzeee_daily/) — [today's puzzle post](https://www.reddit.com/r/zuzeee_daily/comments/1yeyjom/zuzeee_daily_cozy_evening_dec_7_2026/) · **App:** [zuzeee-puzzle on developers.reddit.com](https://developers.reddit.com/apps/zuzeee-puzzle)
+**Play it:** [r/zuzeee_daily](https://www.reddit.com/r/zuzeee_daily/) — [today's puzzle post](https://www.reddit.com/r/zuzeee_daily/comments/1yeyjom/zuzeee_daily_cozy_evening_dec_7_2026/)
 
-A daily path-tracing puzzle, built on [Reddit's Devvit platform](https://developers.reddit.com) for the Reddit Daily Game Hackathon. Font licenses: see `LICENSES.txt`.
+A daily path-tracing puzzle built on [Reddit's Devvit platform](https://developers.reddit.com). Font licenses: see `LICENSES.txt`.
 
 ## Architecture
 
@@ -74,5 +74,5 @@ npm run build        # builds dist/client + dist/server (same as devvit scripts)
 npx devvit login     # authenticate with your Reddit account
 npx devvit init      # register the app (run inside this directory)
 npx devvit playtest  # install to a test subreddit with live reload
-npx devvit upload    # private upload (hackathon submissions stay unpublished)
+npx devvit upload    # private upload (app stays unpublished)
 ```
