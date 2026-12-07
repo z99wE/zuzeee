@@ -2,7 +2,39 @@
 
 Copyright (c) 2026 z99wE. All rights reserved.
 
+![Three days of Zuzeee](docs/demo-days.gif)
+
 A daily path-tracing puzzle, built on [Reddit's Devvit platform](https://developers.reddit.com) for the Reddit Daily Game Hackathon. Font licenses: see `LICENSES.txt`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Reddit["Reddit"]
+        FEED["r/zuzeee_daily feed"] --> POST["Custom post<br/>(Interactive Post)"]
+        POST --> WV["Webview iframe<br/>dist/client — game SPA"]
+    end
+
+    subgraph App["Devvit app: zuzeee-puzzle"]
+        WV -->|"fetch /api/state, /api/save,<br/>/api/solve-daily, /api/meta"| SRV["Express server<br/>dist/server (CJS)"]
+        SRV --> REDIS[("Redis<br/>per-user streaks & history")]
+        SRV -->|"regenerate date-seeded puzzle,<br/>verify path, award streak"| VERIFY["shared/verify.ts"]
+        SCHED["Scheduler cron 00:05 UTC"] -->|"/internal/cron/daily-post"| SRV
+        MENU["Subreddit menu item"] -->|"/internal/menu/new-puzzle"| SRV
+        INSTALL["onAppInstall trigger"] -->|"/internal/triggers/app-install"| SRV
+        SRV -->|"reddit.submitCustomPost()"| POST
+        SRV -->|"reddit.submitComment()<br/>solve announcements"| POST
+    end
+
+    subgraph Shared["Isomorphic engine — src/shared"]
+        GEN["generator.ts<br/>seeded PRNG → Hamiltonian path,<br/>walls, checkpoints, daily theme"]
+        VERIFY
+        GEN -.-> WV
+        GEN -.-> VERIFY
+    end
+```
+
+Daily puzzles are deterministic per UTC date (`zuzeee-daily-<date>-<size>` seed), so every player worldwide gets the same board; themes rotate by date. Solves are verified server-side before streaks are awarded.
 
 ## How to play
 
