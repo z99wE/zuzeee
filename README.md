@@ -1,5 +1,7 @@
 # Zuzeee — Daily Path Puzzle for Reddit
 
+[![Sponsor](https://github.com/sponsors/z99wE/button.svg)](https://github.com/sponsors/z99wE)
+
 Copyright (c) 2026 z99wE. All rights reserved.
 
 ![Three days of Zuzeee](docs/demo-days.gif)
